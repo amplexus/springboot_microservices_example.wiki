@@ -11,10 +11,10 @@ This project demonstrates continuous integration and deployment automation conce
     # curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
     # sudo apt-get update && sudo apt-get install google-cloud-sdk
     # gcloud auth login
-### Create Centos 6.7 based VM for running Jenkins build server (will need to open port 8080?):
+### Create Centos VM For Running Jenkins
     # gcloud compute instances create "jenkins-vm" --zone "us-central1-a" --machine-type "g1-small" --image ubuntu-14-10 --network default --tags http-server https-server
-## Setup Your Continuous Integration VM
-### Install Java
+## Setup Jenkins VM
+### Install Java 8
     # yum install java-1.8.0-openjdk
 ### Install Gradle
     # gradle_version=2.3
