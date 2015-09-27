@@ -45,7 +45,9 @@ Signup for a free trial via https://cloud.google.com/compute/
 * Go to console.developer.google.com: Compute -> Compute Engine -> Metadata section of the console, SSH Keys tab.
 * Download your Google Cloud Engine service account JSON key from https://console.developer.google.com/ -> APIs & Auth -> Credentials -> <Your Service Account> -> Generate New JSON Key
 * Put the JSON file in a secure location - e.g. ~/.ssh/gce_service_account.json - and chmod 600 it...
+
 ### Install Sonatype Nexus
+
 #### Download
 
 ####  Install
