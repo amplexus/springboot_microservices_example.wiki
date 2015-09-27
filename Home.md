@@ -5,7 +5,7 @@ This project demonstrates continuous integration and deployment automation conce
 # Setup
 ## Google Cloud Engine
 ### Create Cloud Engine account
-### Install gcloud on your desktop (assumes you're running Ubuntu)
+### Install Google Cloud Tools On Your PC
     # export CLOUD_SDK_REPO=cloud-sdk-`lsb_release -c -s`
     # echo "deb http://packages.cloud.google.com/apt $CLOUD_SDK_REPO main" | sudo tee /etc/apt/sources.list.d/google-cloud-sdk.list
     # curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
