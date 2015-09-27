@@ -3,7 +3,7 @@
 This project demonstrates continuous integration and deployment automation concepts with a simple microservices application.
 
 # Setup
-## Setup Google Cloud Engine
+## Google Cloud Engine
 ### Create Cloud Engine account
 ### Install gcloud on your desktop (assumes you're running Ubuntu)
     # export CLOUD_SDK_REPO=cloud-sdk-`lsb_release -c -s`
