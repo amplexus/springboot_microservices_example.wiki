@@ -27,15 +27,15 @@ This project demonstrates continuous integration and deployment automation conce
     # sudo rpm -i vagrant_1.7.4_x86_64.rpm
     # vagrant plugin install vagrant-google
     # vagrant box add gce https://github.com/mitchellh/vagrant-google/raw/master/google.box
-### Install Jenkins:
+### Install Jenkins
     # yum install jenkins
-### Install Jenkins plugins
+### Install Jenkins Plugins
 - Delivery Pipeline plugin: https://wiki.jenkins-ci.org/display/JENKINS/Delivery+Pipeline+Plugin
 - Copy Artifact plugin: http://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin
 - Parameterised Trigger plugin: http://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin
 - Promoted Builds plugin: http://wiki.jenkins-ci.org/display/JENKINS/Promoted+Builds+Plugin
 - Release plugin: https://wiki.jenkins-ci.org/display/JENKINS/Release+Plugin
-### Create ssh keys for jenkins
+### Create SSH Keys For Jenkins
     # sudo su - jenkins
     # ssh-keygen -t rsa
 ### Add the SSH key to GCE:
