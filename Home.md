@@ -4,6 +4,7 @@ This project demonstrates continuous integration and deployment automation conce
 
 # Setup
 ## Google Cloud Engine
+Signup for a free trial via https://cloud.google.com/compute/
 ### Create Cloud Engine account
 ### Install Google Cloud Tools On Your PC
     # export CLOUD_SDK_REPO=cloud-sdk-`lsb_release -c -s`
