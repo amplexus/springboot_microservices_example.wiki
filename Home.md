@@ -9,43 +9,44 @@ But the above notwithstanding, this is a working (if somewhat crude) demonstrati
 Jenkins server: http://jenkins.craigiebabe.net/
 
 Jenkins users:
-•	system_tester/system_tester (responsible for approving deployment into SQI)
-•	uat_tester/uat_tester (responsible for approving deployment into UAT)
-•	svt_tester/svt_tester  (responsible for approving deployment into SVT)
+* system_tester/system_tester (responsible for approving deployment into SQI)
+* uat_tester/uat_tester (responsible for approving deployment into UAT)
+* svt_tester/svt_tester  (responsible for approving deployment into SVT)
 
 The demo app is my half-baked attempt at a Microservices “hello world” and can be found here: https://github.com/amplexus/springboot_microservices_example/
 
-There are two types of build.
+There are two types of build - Normal Build and Release Build.
 
-1. Normal Build
+## Normal Build
 
 The normal build process is what happens when you just want quick feedback from unit testing.
 To do this, you would trigger a build of the SpringBoot Microservices Demo-Basic Build And Unit Test job either by checking in a code change or clicking on the job’s build button   
 
-2. Release Build
+## Release Build
 
 This requires approvals to deploy into various environments (SQI / UAT / SVT), and deployment will involve uploading the packages to Nexus, instantiating VMs and running integration / performance test suites.
 
 The process is:
-1.	Developer or release engineer (releng user) bumps the application version number in the relevant gradle.properties (equivalent to a maven’s build.properties) file (I probably could have automated this as part of the release process below, but never got round to it). If you don’t bump the version, then step #2 below will fail when it tries to upload to nexus and the files will already exist there
-  a.	git clone https://github.com/amplexus/springboot_microservices_example.git
-  b.	cd springboot_microservices_example/customer
-  c.	vi gradle.properties # Bump the minor version number (customerVersion)
-  d.	git add gradle.properties
-  e.	git commit -m “bump version”
-  f.	git push origin master
-2.	Developer or Release Engineer (releng user) Trigger a release build via the Basic Build And Unit Test job’s Release link, which does the following:
-  a.	Compiles the code (gradle build)
-  b.	Runs unit tests (gradle test)
-  c.	Generates JavaDocs (gradle javadoc)
-  d.	Generates code coverage reports (gradle jacocoTestReport)
-  e.	Uploads the build artefacts to Nexus
-  f.	Automatically triggers the Deploy To Dev job (see #2 below)
-3.	The Deploy To Dev job does the following:
-  a.	Launches a DEV VM using Google Cloud Engine and Vagrant
-  b.	Pulls the build artefacts down from Nexus
-  c.	Deploys the  build artefacts on the DEV VM
-  d.	Launches the Dev Integration Test job
+
+1. Developer or release engineer (releng user) bumps the application version number in the relevant gradle.properties (equivalent to a maven’s build.properties) file (I probably could have automated this as part of the release process below, but never got round to it). If you don’t bump the version, then step #2 below will fail when it tries to upload to nexus and the files will already exist there
+    1. git clone https://github.com/amplexus/springboot_microservices_example.git
+    1. cd springboot_microservices_example/customer
+    1. vi gradle.properties # Bump the minor version number (customerVersion)
+    1. git add gradle.properties
+    1. git commit -m “bump version”
+    1. git push origin master
+2. Developer or Release Engineer (releng user) Trigger a release build via the Basic Build And Unit Test job’s Release link, which does the following:
+    1. Compiles the code (gradle build)
+    1. Runs unit tests (gradle test)
+    1. Generates JavaDocs (gradle javadoc)
+    1. Generates code coverage reports (gradle jacocoTestReport)
+    1. Uploads the build artefacts to Nexus
+    1. Automatically triggers the Deploy To Dev job (see #2 below)
+3. The Deploy To Dev job does the following:
+    1. Launches a DEV VM using Google Cloud Engine and Vagrant
+    1. Pulls the build artefacts down from Nexus
+    1. Deploys the  build artefacts on the DEV VM
+    1. Launches the Dev Integration Test job
 4.	The Dev Integration Test job simply runs the integration test suite (gradle devIntegrationTest) against the DEV VM
 5.	To continue progression from DEV to SQI, an SQI tester (system_tester user) must “approve” the promotion to SQI, and this is done by going to the Basic Build And Unit Test job’s promotion panel, and clicking “Manual approval” button, which will then trigger the Deploy To SQI job
 6.	The Deploy To SQI job is similar to the Deploy To Dev job, in that it launches an SQI VM, pulls the artefacts down from Nexus, deploys and launches the SQI Integration Test job
